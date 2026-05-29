@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Identity Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Modern, minimal resets */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfbf9; color: #2c2c2c; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Navigation (Synced with storefront) */
+        header { padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-bottom: 1px solid #eee; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: #1a1a1a; text-decoration: none;}
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; }
+        .nav-links a:hover { color: #000; }
+        
+        /* Interactive Form Module */
+        .login-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .login-box { background: #fff; width: 100%; max-width: 450px; padding: 50px 40px; border: 1px solid #eee; box-shadow: 0 4px 25px rgba(0,0,0,0.02); }
+        h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 30px; text-align: center; font-weight: 400; color: #1a1a1a; }
+        
+        .form-group { margin-bottom: 25px; text-align: left; }
+        label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; color: #666; }
+        input { width: 100%; padding: 14px; border: 1px solid #ddd; background: #faf9f6; font-family: 'Montserrat', sans-serif; font-size: 14px; color: #2c2c2c; transition: border-color 0.3s; }
+        input:focus { border-color: #000; background: #fff; outline: none; }
+        
+        .btn-login { width: 100%; background: #2c2c2c; color: #fff; border: none; padding: 16px 0; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; cursor: pointer; margin-top: 10px; transition: background 0.3s; }
+        .btn-login:hover { background: #000; }
+        
+        .switch-mode { text-align: center; margin-top: 25px; font-size: 13px; color: #777; }
+        .switch-mode a { color: #000; text-decoration: none; font-weight: 500; transition: text-decoration 0.2s; }
+        .switch-mode a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">LUXE.</a>
+        <div class="nav-links">
+            <a href="index.html#shop-catalog">Shop</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html" id="cart-counter">Cart (0)</a>
+        </div>
+    </header>
+
+    <div class="login-wrapper">
+        <div class="login-box">
+            <h2 id="portalTitle">Sign In</h2>
+
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="email">Username</label>
+                    <input type="text" id="email" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-login" id="submitBtn">Log In</button>
+            </form>
+            <div class="switch-mode">
+                <span id="switchText">Don't have an account? </span><a href="#" id="switchLink" onclick="toggleMode(event)">Register here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+let isRegisterMode = false;
+
+function updateCartCounter() {
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    let total = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    document.getElementById('cart-counter').innerText =
+        `Cart (${total})`;
+}
+
+async function login(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById('email').value;
+
+    const password =
+        document.getElementById('password').value;
+
+    const endpoint = isRegisterMode
+        ? '/api/register'
+        : '/api/login';
+
+    try {
+
+        const response = await fetch(endpoint, {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                username,
+                password
+            })
+        });
+
+        const data = await response.json();
+        console.log(data);
+        console.log(response.status);
+        console.log(data);
+        if (!response.ok) {
+
+            alert(data.error || 'Authentication failed');
+
+            return;
+        }
+
+        if (isRegisterMode) {
+
+            alert('Registration Successful');
+
+            isRegisterMode = false;
+
+            document.getElementById('portalTitle').innerText =
+                'Sign In';
+
+            document.getElementById('submitBtn').innerText =
+                'Log In';
+
+            document.getElementById('switchText').innerText =
+                "Don't have an account? ";
+
+            document.getElementById('switchLink').innerText =
+                'Register here';
+
+            return;
+        }
+
+        localStorage.setItem(
+            'authToken',
+            data.token
+        );
+
+        alert('Login Successful');
+
+        window.location.href = 'index.html';
+
+    } catch (err) {
+
+        console.error(err);
+
+        alert('Server Error');
+    }
+}
+
+function toggleMode(event) {
+
+    event.preventDefault();
+
+    isRegisterMode = !isRegisterMode;
+
+    if (isRegisterMode) {
+
+        document.getElementById('portalTitle').innerText =
+            'Create Account';
+
+        document.getElementById('submitBtn').innerText =
+            'Register';
+
+        document.getElementById('switchText').innerText =
+            'Already have an account? ';
+
+        document.getElementById('switchLink').innerText =
+            'Login here';
+
+    } else {
+
+        document.getElementById('portalTitle').innerText =
+            'Sign In';
+
+        document.getElementById('submitBtn').innerText =
+            'Log In';
+
+        document.getElementById('switchText').innerText =
+            "Don't have an account? ";
+
+        document.getElementById('switchLink').innerText =
+            'Register here';
+    }
+}
+
+window.onload = updateCartCounter;
+
+</script>
+</body>
+</html>
+

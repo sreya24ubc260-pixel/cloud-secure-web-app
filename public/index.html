@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Modern Home Decor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Modern, minimal CSS resets */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfbf9; color: #2c2c2c; scroll-behavior: smooth; }
+        
+        /* Navigation */
+        header { padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; letter-spacing: 1px; color: #1a1a1a; text-decoration: none;}
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; }
+        .nav-links a:hover { color: #000; }
+
+        /* Hero Section */
+        .hero { 
+            text-align: center; 
+            padding: 140px 20px; 
+            background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), 
+                              url('images/class hero artisan Crafted Decor bacground image.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 46px; margin-bottom: 15px; color: #1a1a1a; font-weight: 400;}
+        .hero p { font-size: 16px; color: #666; letter-spacing: 1px; margin-bottom: 30px; }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        /* Product Cards */
+        .card { background: #fff; text-align: center; padding-bottom: 20px; transition: transform 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .card img { width: 100%; height: 350px; object-fit: cover; cursor: pointer; }
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin: 20px 0 10px; font-weight: 400; padding: 0 10px; }
+        .price { color: #777; font-size: 15px; margin-bottom: 15px; }
+        .btn-container { margin-top: auto; padding: 0 10px; }
+        .btn { background: transparent; border: 1px solid #2c2c2c; padding: 12px 20px; cursor: pointer; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; transition: all 0.3s; margin: 5px; }
+        .btn:hover { background: #2c2c2c; color: #fff; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">LUXE.</a>
+    <div class="nav-links">
+        <a href="#shop-catalog">Shop</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html" id="cart-counter">Cart (0)</a>
+    </div>
+</header>
+
+    <div class="hero">
+        <h1>Artisan Crafted Decor</h1>
+        <p>Elevate your living space with our curated collection.</p>
+    </div>
+
+    <div class="container" id="shop-catalog">
+        <h2 class="section-title">Our Collections</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <img src="images/Textured Ceramic Vase.jpg" alt="Ceramic Vase" onclick="viewDetails('Textured Ceramic Vase', 65.00, 'images/Textured Ceramic Vase.jpg')">
+                <h3>Textured Ceramic Vase</h3>
+                <p class="price">$65.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Textured Ceramic Vase', 65.00, 'images/Textured Ceramic Vase.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Textured Ceramic Vase', 65.00, 'images/Textured Ceramic Vase.jpg')">View Details</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="images/Brass Pendant Lamp.jpg" alt="Pendant Light" onclick="viewDetails('Brass Pendant Lamp', 145.00, 'images/Brass Pendant Lamp.jpg')">
+                <h3>Brass Pendant Lamp</h3>
+                <p class="price">$145.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Brass Pendant Lamp', 145.00, 'images/Brass Pendant Lamp.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Brass Pendant Lamp', 145.00, 'images/Brass Pendant Lamp.jpg')">View Details</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="images/Marble Display Bowl.jpg" alt="Decorative Bowl" onclick="viewDetails('Marble Display Bowl', 85.00, 'images/Marble Display Bowl.jpg')">
+                <h3>Marble Display Bowl</h3>
+                <p class="price">$85.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Marble Display Bowl', 85.00, 'images/Marble Display Bowl.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Marble Display Bowl', 85.00, 'images/Marble Display Bowl.jpg')">View Details</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="images/Vintage Gold Candlestick.jpg" alt="Vintage Gold Candlestick" onclick="viewDetails('Vintage Gold Candlestick', 55.00, 'images/Vintage Gold Candlestick.jpg')">
+                <h3>Vintage Gold Candlestick</h3>
+                <p class="price">$55.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Vintage Gold Candlestick', 55.00, 'images/Vintage Gold Candlestick.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Vintage Gold Candlestick', 55.00, 'images/Vintage Gold Candlestick.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Nordic Ceramic Tea Set.jpg" alt="Minimalist Teacup Set" onclick="viewDetails('Nordic Ceramic Tea Set', 48.00, 'images/Nordic Ceramic Tea Set.jpg')">
+                <h3>Nordic Ceramic Tea Set</h3>
+                <p class="price">$48.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Nordic Ceramic Tea Set', 48.00, 'images/Nordic Ceramic Tea Set.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Nordic Ceramic Tea Set', 48.00, 'images/Nordic Ceramic Tea Set.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Amber Glass Scented Candle.jpg" alt="Luxury Scented Candle" onclick="viewDetails('Amber Glass Scented Candle', 32.00, 'images/Amber Glass Scented Candle.jpg')">
+                <h3>Amber Glass Scented Candle</h3>
+                <p class="price">$32.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Amber Glass Scented Candle', 32.00, 'images/Amber Glass Scented Candle.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Amber Glass Scented Candle', 32.00, 'images/Amber Glass Scented Candle.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Woven Linen Couch Cover.jpg" alt="Woven Linen Couch Cover" onclick="viewDetails('Woven Linen Couch Cover', 75.00, 'images/Woven Linen Couch Cover.jpg')">
+                <h3>Woven Linen Couch Cover</h3>
+                <p class="price">$75.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Woven Linen Couch Cover', 75.00, 'images/Woven Linen Couch Cover.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Woven Linen Couch Cover', 75.00, 'images/Woven Linen Couch Cover.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Handwoven Rattan Basket.jpg" alt="Handwoven Rattan Basket" onclick="viewDetails('Handwoven Rattan Basket', 58.00, 'images/Handwoven Rattan Basket.jpg')">
+                <h3>Handwoven Rattan Basket</h3>
+                <p class="price">$58.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Handwoven Rattan Basket', 58.00, 'images/Handwoven Rattan Basket.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Handwoven Rattan Basket', 58.00, 'images/Handwoven Rattan Basket.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Minimalist Wall Sconce.jpg" alt="Minimalist Wall Sconce" onclick="viewDetails('Minimalist Wall Sconce', 120.00, 'images/Minimalist Wall Sconce.jpg')">
+                <h3>Minimalist Wall Sconce</h3>
+                <p class="price">$120.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Minimalist Wall Sconce', 120.00, 'images/Minimalist Wall Sconce.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Minimalist Wall Sconce', 120.00, 'images/Minimalist Wall Sconce.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Abstract Stoneware Sculpture.jpg" alt="Stoneware Sculpture" onclick="viewDetails('Abstract Stoneware Sculpture', 95.00, 'images/Abstract Stoneware Sculpture.jpg')">
+                <h3>Abstract Stoneware Sculpture</h3>
+                <p class="price">$95.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Abstract Stoneware Sculpture', 95.00, 'images/Abstract Stoneware Sculpture.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Abstract Stoneware Sculpture', 95.00, 'images/Abstract Stoneware Sculpture.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Smoked Glass Carafe Set.jpg" alt="Smoked Glass Carafe" onclick="viewDetails('Smoked Glass Carafe Set', 68.00, 'images/Smoked Glass Carafe Set.jpg')">
+                <h3>Smoked Glass Carafe Set</h3>
+                <p class="price">$68.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Smoked Glass Carafe Set', 68.00, 'images/Smoked Glass Carafe Set.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Smoked Glass Carafe Set', 68.00, 'images/Smoked Glass Carafe Set.jpg')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/Travertine Pedestal Table.jpg" alt="Travertine Side Table" onclick="viewDetails('Travertine Pedestal Table', 290.00, 'images/Travertine Pedestal Table.jpg')">
+                <h3>Travertine Pedestal Table</h3>
+                <p class="price">$290.00</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="addToCart('Travertine Pedestal Table', 290.00, 'images/Travertine Pedestal Table.jpg')">Add to Cart</button>
+                    <button class="btn" onclick="viewDetails('Travertine Pedestal Table', 290.00, 'images/Travertine Pedestal Table.jpg')">View Details</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+<script>
+    const productIds = {
+        "Textured Ceramic Vase": 1,
+        "Brass Pendant Lamp": 2,
+        "Marble Display Bowl": 3,
+        "Vintage Gold Candlestick": 4,
+        "Nordic Ceramic Tea Set": 5,
+        "Amber Glass Scented Candle": 6,
+        "Woven Linen Couch Cover": 7,
+        "Handwoven Rattan Basket": 8,
+        "Minimalist Wall Sconce": 9,
+        "Abstract Stoneware Sculpture": 10,
+        "Smoked Glass Carafe Set": 11,
+        "Travertine Pedestal Table": 12
+    };
+
+    async function addToCart(name, price, image) {
+
+        const token = localStorage.getItem('authToken');
+
+        if (!token) {
+            alert('Please login first');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const productId = productIds[name];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        let existingItem = cart.find(item => item.product_id === productId);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: productId,
+                product_id: productId,
+                name,
+                price,
+                image,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        updateCartCounter();
+
+        try {
+
+            await fetch('/api/cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    product_id: productId,
+                    quantity: 1
+                })
+            });
+
+            alert(`${name} added to cart`);
+
+        } catch (err) {
+
+            console.error(err);
+
+            alert('Failed to add cart');
+        }
+    }
+
+    function viewDetails(name, price, image) {
+
+        const productId = productIds[name];
+
+        localStorage.setItem('selectedProduct', JSON.stringify({
+            id: productId,
+            product_id: productId,
+            name,
+            price,
+            image
+        }));
+
+        window.location.href = 'product.html';
+    }
+
+    function updateCartCounter() {
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+        document.getElementById('cart-counter').innerText = `Cart (${total})`;
+    }
+
+    window.onload = updateCartCounter;
+</script>
+</body>
+</html>
